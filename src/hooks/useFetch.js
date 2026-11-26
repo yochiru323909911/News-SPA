@@ -2,6 +2,8 @@
 // Step 2: a custom hook that gets JSON from any url.
 // It knows nothing about news - you can use it again in every project.
 
+import { useEffect, useState } from "react"
+
 /**
  * @param {string} url - the address to fetch
  * @returns {{ data: any, loading: boolean }}
@@ -14,5 +16,26 @@ export default function useFetch(url) {
   //   1. check localStorage first - if the answer of this url is saved there, use it (no fetch!)
   //   2. otherwise fetch(url) -> response.json() -> save it in data AND in localStorage
   //   3. at the end, loading = false
+
+  const [data, setData] = useState(null);
+  const [loading, setLoading] = useState(true);
+
+  useEffect(() => {
+    const cached = localStorage.getItem(url);
+    if (cached !== null) {
+      setData(JSON.parse(cached));
+      setLoading(false);
+      return;
+    }
+
+    fetch(url)
+    .then((response) => response.json())
+    .then((json) => {
+      setData(json);
+      localStorage.setItem(url, JSON.stringify(json));
+    }).catch((error) => console.error("useFetch error:", error))
+    .finally(() => setLoading(false))
+  }, [])
+
   return { data: null, loading: false }
 }

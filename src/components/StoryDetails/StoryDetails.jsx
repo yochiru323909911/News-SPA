@@ -8,5 +8,9 @@ import styles from './StoryDetails.module.css'
  */
 export default function StoryDetails({ story }) {
   // TODO: show the image (or the default image), the description and the content (the title is welcome too)
-  return null
+  return <>
+  <img src={story.img || "../src/assets/default-news.svg"}/>
+  <h2>{story.description}</h2>
+  <p>{story.content}</p>
+  </>
 }

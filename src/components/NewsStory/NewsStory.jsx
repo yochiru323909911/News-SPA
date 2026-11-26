@@ -12,5 +12,9 @@ import styles from './NewsStory.module.css'
 export default function NewsStory({ author, title, urlToImage, onClick }) {
   // TODO: a card (styles.card) with an <img>, the title and the author
   // TODO: clicking the card calls onClick
-  return null
+  return <article className={styles.card} onClick={onClick}>
+    <h5>{title}</h5>
+    <img src={urlToImage || "src/assets/default-news.svg"}/>
+    <p>{author}</p>
+  </article>
 }
